@@ -5,7 +5,7 @@
   "type": "module",
   "description": "来财 · 边学边练的投资学习 PWA",
   "scripts": {
-    "test": "node --test tests/",
+    "test": "node --test tests/sim.test.mjs tests/data.test.mjs tests/content.test.mjs tests/review.test.mjs tests/chart.test.mjs",
     "serve": "python -m http.server 8080"
   }
 }

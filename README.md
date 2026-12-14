@@ -30,7 +30,9 @@ python -m http.server 8080
 ## 测试
 
 ```bash
-node --test tests/
+npm test
+# 等价于：
+node --test tests/sim.test.mjs tests/data.test.mjs tests/content.test.mjs tests/review.test.mjs tests/chart.test.mjs
 ```
 
 ## 重新生成资源

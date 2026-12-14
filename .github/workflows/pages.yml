@@ -23,7 +23,7 @@ jobs:
         with:
           node-version: 22
       - name: Run tests
-        run: node --test tests/
+        run: node --test tests/sim.test.mjs tests/data.test.mjs tests/content.test.mjs tests/review.test.mjs tests/chart.test.mjs
       - name: Generate service worker precache
         run: node scripts/gen_precache.mjs
       - uses: actions/configure-pages@v5
