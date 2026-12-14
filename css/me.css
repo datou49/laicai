@@ -1,0 +1,265 @@
+/* ============================================================
+   我的 Tab 样式（前缀 .me-，复用 app.css 设计令牌）
+   ============================================================ */
+
+.me-page {
+  display: flex;
+  flex-direction: column;
+}
+.me-page .section-title {
+  margin-top: 16px;
+}
+
+/* ---------- 应用信息卡 ---------- */
+.me-app-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px;
+  border: 1px solid #f0e3c8;
+  background: linear-gradient(150deg, #ffffff 0%, #fff9f3 55%, var(--gold-soft) 100%);
+}
+.me-app-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.me-logo {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #e0454c 0%, #c22e36 100%);
+  color: #fff;
+  font-size: 24px;
+  font-weight: 800;
+  line-height: 1;
+  box-shadow: 0 6px 14px rgba(217, 54, 62, 0.28);
+}
+.me-app-name {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  font-size: 19px;
+  font-weight: 800;
+  line-height: 1.3;
+}
+.me-version {
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: var(--brand-soft);
+  color: var(--brand);
+  font-size: 12px;
+  font-weight: 600;
+}
+.me-app-slogan {
+  margin-top: 2px;
+}
+.me-disclaimer-box {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  padding: 8px 10px;
+  border: 1px solid #efe2c9;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.72);
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: #7a5614;
+}
+.me-disclaimer-icon {
+  flex: none;
+  font-size: 12px;
+  line-height: 1.6;
+}
+.me-app-meta {
+  display: flex;
+  flex-direction: column;
+}
+.me-app-meta .kv {
+  padding: 5px 0;
+  border-top: 1px dashed rgba(221, 214, 202, 0.7);
+  font-size: 13px;
+}
+.me-app-meta .kv:first-child {
+  border-top: none;
+}
+
+/* ---------- 设置卡片 ---------- */
+.me-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+.me-card-title {
+  font-size: 15.5px;
+  font-weight: 700;
+}
+.me-card-desc {
+  margin-top: -4px;
+  line-height: 1.55;
+}
+.me-seg button {
+  padding: 0 4px;
+  font-size: 12px;
+}
+.me-color-preview {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.me-preview-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 8px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--card-soft);
+}
+.me-preview-pill {
+  font-size: 11.5px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.me-goal-chips {
+  gap: 8px;
+}
+.me-goal-chips .chip {
+  flex: 1;
+  justify-content: center;
+  height: 36px;
+}
+
+/* ---------- 规则说明 ---------- */
+.me-rules {
+  overflow: hidden;
+  padding: 0;
+  margin-bottom: 12px;
+}
+.me-rules-summary {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 16px;
+  list-style: none;
+  font-size: 15.5px;
+  font-weight: 700;
+  cursor: pointer;
+  user-select: none;
+}
+.me-rules-summary::-webkit-details-marker {
+  display: none;
+}
+.me-rules-summary::after {
+  content: '▾';
+  margin-left: 6px;
+  color: var(--muted);
+  font-size: 13px;
+  transition: transform 0.15s;
+}
+.me-rules[open] .me-rules-summary::after {
+  transform: rotate(180deg);
+}
+.me-rules-hint {
+  margin-left: auto;
+  font-weight: 400;
+}
+.me-rules[open] .me-rules-hint {
+  display: none;
+}
+.me-rules-body {
+  padding: 0 16px 6px;
+  border-top: 1px solid var(--line);
+}
+.me-rule-group {
+  padding: 12px 0 2px;
+}
+.me-rule-group + .me-rule-group {
+  border-top: 1px dashed var(--line);
+}
+.me-rule-title {
+  margin-bottom: 6px;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--text);
+}
+.me-rule-list {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  margin: 0;
+  padding-left: 18px;
+}
+.me-rule-list li {
+  font-size: 12.5px;
+  line-height: 1.6;
+  color: var(--text-2);
+}
+.me-rule-list li::marker {
+  color: var(--gold);
+}
+.me-rules-note {
+  padding: 8px 0 10px;
+  line-height: 1.55;
+}
+
+/* ---------- 数据管理 ---------- */
+.me-data-card {
+  position: relative;
+}
+.me-action {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 0;
+  border-bottom: 1px solid var(--line);
+}
+.me-action:last-of-type {
+  padding-bottom: 2px;
+  border-bottom: none;
+}
+.me-action-main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.me-action-title {
+  font-size: 14px;
+  font-weight: 600;
+}
+.me-action-desc {
+  line-height: 1.5;
+}
+.me-action .btn {
+  flex: none;
+  min-width: 62px;
+}
+.me-btn-danger {
+  border: 1px solid #f1c9cb;
+  background: #fff7f7;
+  color: var(--brand);
+}
+.me-file-input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+@media (max-width: 359px) {
+  .me-seg button {
+    font-size: 11px;
+  }
+  .me-action .btn {
+    min-width: 56px;
+  }
+}

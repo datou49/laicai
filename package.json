@@ -1,0 +1,11 @@
+{
+  "name": "laicai",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "来财 · 边学边练的投资学习 PWA",
+  "scripts": {
+    "test": "node --test tests/",
+    "serve": "python -m http.server 8080"
+  }
+}

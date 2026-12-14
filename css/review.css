@@ -1,0 +1,420 @@
+/* ============================================================
+   复盘 Tab 样式（前缀 .review-，复用 app.css 设计令牌）
+   ============================================================ */
+
+.review-page {
+  display: flex;
+  flex-direction: column;
+}
+
+/* ---------- 顶部统计 ---------- */
+.review-stats-card {
+  padding: 14px 8px;
+  background: linear-gradient(160deg, #ffffff 0%, #fff9f3 100%);
+}
+.review-stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 2px;
+}
+.review-stat {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1px;
+  min-width: 0;
+  padding: 2px 2px;
+  text-align: center;
+}
+.review-stat + .review-stat::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 16%;
+  bottom: 16%;
+  width: 1px;
+  background: var(--line);
+}
+.review-stat-icon {
+  font-size: 15px;
+  line-height: 1.2;
+}
+.review-stat-value {
+  font-size: 19px;
+  font-weight: 800;
+  line-height: 1.25;
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.review-stat-value small {
+  margin-left: 1px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--muted);
+}
+.review-stat-value.is-hot {
+  color: var(--brand);
+}
+.review-stat-label {
+  font-size: 11px;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+/* ---------- 今日待重练 ---------- */
+.review-section {
+  margin-top: 4px;
+}
+.review-retry-empty {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+}
+.review-retry-empty-icon {
+  flex: none;
+  font-size: 20px;
+}
+.review-retry-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.review-retry-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+  border-left: 3px solid var(--brand);
+}
+.review-retry-main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.review-retry-title {
+  font-size: 14.5px;
+  font-weight: 700;
+  line-height: 1.45;
+}
+.review-retry-prompt {
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--text-2);
+}
+.review-retry-meta {
+  margin-top: 1px;
+}
+.review-retry-btn {
+  flex: none;
+}
+
+/* ---------- 标签 / 筛选 ---------- */
+.review-item-tags {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px;
+}
+.review-filter-chips {
+  margin: 2px 0 10px;
+}
+
+/* ---------- 决策记录列表 ---------- */
+.review-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.review-item {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 12px 14px;
+  border-left: 3px solid transparent;
+}
+.review-item.is-wrong {
+  border-left-color: #f0b4b7;
+}
+.review-item-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+.review-item-result {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  font-size: 13px;
+  font-weight: 800;
+  line-height: 1;
+}
+.review-item-result.ok {
+  color: #147a50;
+  background: var(--green-soft);
+}
+.review-item-result.bad {
+  color: var(--brand);
+  background: var(--brand-soft);
+}
+.review-item-result.neutral {
+  color: var(--muted);
+  background: #f0ede7;
+}
+.review-item-title {
+  font-size: 14.5px;
+  font-weight: 700;
+  line-height: 1.45;
+}
+.review-item-prompt {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--text-2);
+  white-space: pre-line;
+}
+.review-item.open .review-item-prompt {
+  display: block;
+  -webkit-line-clamp: unset;
+  overflow: visible;
+}
+.review-item-answer {
+  padding: 7px 10px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--card-soft);
+  font-size: 13px;
+  line-height: 1.5;
+  word-break: break-word;
+}
+.review-item-answer-k {
+  color: var(--muted);
+}
+.review-item-answer-v {
+  font-weight: 600;
+  color: var(--text);
+}
+.review-item-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 2px;
+}
+.review-expand-btn {
+  flex: none;
+  padding: 4px 2px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--brand);
+}
+.review-explain {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-top: 8px;
+  border-top: 1px dashed var(--line-strong);
+  animation: reviewFade 0.18s ease;
+}
+.review-explain[hidden] {
+  display: none;
+}
+.review-explain-text {
+  font-size: 13.5px;
+  line-height: 1.65;
+  color: var(--text-2);
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+.review-points {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px;
+}
+.review-filter-empty {
+  padding: 16px;
+  text-align: center;
+  font-size: 13px;
+  color: var(--muted);
+}
+@keyframes reviewFade {
+  from {
+    opacity: 0;
+    transform: translateY(-2px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ---------- 成就徽章墙 ---------- */
+.review-badges {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+.review-badge {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  min-height: 74px;
+  padding: 12px 10px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--card);
+  box-shadow: var(--shadow);
+}
+.review-badge.unlocked {
+  border-color: #efddb5;
+  background: linear-gradient(150deg, #fffdf8 0%, var(--gold-soft) 100%);
+}
+.review-badge.locked {
+  background: var(--card-soft);
+  box-shadow: none;
+  opacity: 0.78;
+}
+.review-badge-icon {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--gold-soft);
+  font-size: 18px;
+  line-height: 1;
+}
+.review-badge.locked .review-badge-icon {
+  background: #efece6;
+  filter: grayscale(1);
+  opacity: 0.7;
+}
+.review-badge-body {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding-right: 12px;
+}
+.review-badge-title {
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.35;
+  color: var(--text);
+}
+.review-badge.locked .review-badge-title {
+  color: var(--muted);
+}
+.review-badge-desc {
+  font-size: 11px;
+  line-height: 1.45;
+  color: var(--muted);
+}
+.review-badge.unlocked .review-badge-desc {
+  color: #9a6f1e;
+}
+.review-badge-date {
+  margin-top: 2px;
+  font-size: 10.5px;
+  color: #a98337;
+}
+.review-badge-check {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--gold);
+  color: #fff;
+  font-size: 10px;
+  font-weight: 800;
+  line-height: 1;
+}
+.review-badge-lock {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  font-size: 10px;
+  opacity: 0.55;
+}
+
+/* ---------- 重练弹层 ---------- */
+.review-sheet {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.review-sheet-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+.review-sheet-title {
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.45;
+}
+.review-sheet-block {
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--card-soft);
+}
+.review-sheet-label {
+  margin-bottom: 4px;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.2px;
+  color: var(--muted);
+}
+.review-sheet-text {
+  font-size: 14px;
+  line-height: 1.65;
+  color: var(--text);
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+.review-sheet-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 6px;
+}
+.review-sheet-actions .btn {
+  flex: 1;
+}
+
+@media (max-width: 359px) {
+  .review-stat-label {
+    font-size: 10px;
+  }
+  .review-stat-value {
+    font-size: 17px;
+  }
+  .review-badges {
+    gap: 8px;
+  }
+  .review-badge {
+    padding: 10px 8px;
+  }
+}

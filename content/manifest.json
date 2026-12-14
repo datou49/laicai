@@ -1,0 +1,95 @@
+{
+  "version": 1,
+  "tracks": [
+    {
+      "id": "stock",
+      "title": "股票规则",
+      "subtitle": "从零看懂股票、K 线和 A 股交易规则",
+      "icon": "📈"
+    },
+    {
+      "id": "fund",
+      "title": "基金入门",
+      "subtitle": "基金、场外申赎与指数 ETF",
+      "icon": "🧺"
+    },
+    {
+      "id": "us",
+      "title": "美股入门",
+      "subtitle": "美股规则与 A 股的差异",
+      "icon": "🌎"
+    }
+  ],
+  "levels": [
+    {
+      "id": "stock-01",
+      "file": "levels/stock-01.md",
+      "title": "股票到底是什么",
+      "subtitle": "股东、股价与市盈率初识",
+      "track": "stock",
+      "order": 1,
+      "minutes": 10,
+      "market": "CN"
+    },
+    {
+      "id": "stock-02",
+      "file": "levels/stock-02.md",
+      "title": "看懂 K 线和涨跌",
+      "subtitle": "四价、红绿、成交量与涨跌幅",
+      "track": "stock",
+      "order": 2,
+      "minutes": 12,
+      "market": "CN"
+    },
+    {
+      "id": "stock-03",
+      "file": "levels/stock-03.md",
+      "title": "A 股交易规则",
+      "subtitle": "T+1、一手 100 股、涨跌停与手续费",
+      "track": "stock",
+      "order": 3,
+      "minutes": 15,
+      "market": "CN"
+    },
+    {
+      "id": "fund-01",
+      "file": "levels/fund-01.md",
+      "title": "基金是什么",
+      "subtitle": "份额、净值与场内场外",
+      "track": "fund",
+      "order": 4,
+      "minutes": 10,
+      "market": "FUND"
+    },
+    {
+      "id": "fund-02",
+      "file": "levels/fund-02.md",
+      "title": "场外基金怎么买怎么卖",
+      "subtitle": "T+1 确认、费用、A/C 类与定投",
+      "track": "fund",
+      "order": 5,
+      "minutes": 12,
+      "market": "FUND"
+    },
+    {
+      "id": "fund-03",
+      "file": "levels/fund-03.md",
+      "title": "指数基金与 ETF",
+      "subtitle": "指数、被动投资、跟踪误差与费率",
+      "track": "fund",
+      "order": 6,
+      "minutes": 12,
+      "market": "CN"
+    },
+    {
+      "id": "us-01",
+      "file": "levels/us-01.md",
+      "title": "美股入门",
+      "subtitle": "美股与 A 股的规则差异",
+      "track": "us",
+      "order": 7,
+      "minutes": 12,
+      "market": "US"
+    }
+  ]
+}
