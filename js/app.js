@@ -166,6 +166,35 @@ function boot() {
 
 boot();
 
+// 给 Android 外壳用的系统返回键处理：优先关闭弹层/关卡，其次回到学习页，返回 false 表示交给系统退出应用
+if (typeof window !== 'undefined') {
+  window.__laicaiBack = function () {
+    try {
+      const modals = document.querySelectorAll('.modal-wrap');
+      if (modals.length) {
+        modals[modals.length - 1].querySelector('.modal-actions .btn')?.click();
+        return true;
+      }
+      const sheets = document.querySelectorAll('.sheet-wrap');
+      if (sheets.length) {
+        sheets[sheets.length - 1].querySelector('.sheet-backdrop')?.click();
+        return true;
+      }
+      if (document.querySelector('.level-player')) {
+        document.querySelector('.level-player .level-back')?.click();
+        return true;
+      }
+      if (currentTab && currentTab !== 'learn') {
+        navigate('learn');
+        return true;
+      }
+    } catch (e) {
+      console.warn('[app] back handler error', e);
+    }
+    return false;
+  };
+}
+
 // PWA Service Worker 注册（仅 https / localhost）
 if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
   window.addEventListener('load', () => {

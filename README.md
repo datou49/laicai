@@ -25,6 +25,19 @@ Android Chrome 打开后点右上角菜单 →「添加到主屏幕」/「安装
 - 存储：localStorage（本地优先）；Service Worker 离线缓存
 - 托管：GitHub Pages（`.github/workflows/pages.yml` 推送 `main` 自动部署）
 
+## Android 安装包（可选）
+
+除了浏览器"添加到主屏幕"，仓库还提供 Android 外壳 APK（WebView 加载线上页面，内容随线上更新）：
+
+- 下载：`https://datou49.github.io/laicai/android/dist/laicai-1.0.0.apk`（或仓库 `android/dist/laicai-1.0.0.apk`）
+- 源码：`android/`（`MainActivity.java` + 清单 + 资源）；构建脚本：`scripts/build_android.ps1`
+- 需要本机已装 Android SDK（`platforms;android-34`、`build-tools;34.0.0`）与 JDK 17
+
+```powershell
+powershell -ExecutionPolicy Bypass -File scripts/build_android.ps1
+adb install -r android/dist/laicai-1.0.0.apk
+```
+
 ## 本地运行
 
 ```bash

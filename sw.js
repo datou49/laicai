@@ -1,5 +1,5 @@
 /* 由 scripts/gen_precache.mjs 自动生成，请勿手改 */
-const VERSION = "laicai-376006ad78";
+const VERSION = "laicai-539befd810";
 const PRECACHE = [
   "./",
   "./content/levels/fund-01.md",
