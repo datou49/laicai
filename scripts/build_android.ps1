@@ -65,8 +65,11 @@ try {
   if ($LASTEXITCODE -ne 0) { throw 'zipalign failed' }
 
   Write-Host '[6/7] apksigner sign'
-  $ks = "$build\debug.keystore"
-  & "$jdk\bin\keytool.exe" -genkeypair -keystore $ks -alias androiddebugkey -storepass android -keypass android -dname 'CN=Laicai, OU=Personal, O=Laicai, L=Beijing, S=Beijing, C=CN' -keyalg RSA -keysize 2048 -validity 10000 2>$null
+  # 固定使用同一个签名证书，保证后续版本可以覆盖安装（adb install -r）
+  $ks = Join-Path $androidDir 'laicai.keystore'
+  if (-not (Test-Path $ks)) {
+    & "$jdk\bin\keytool.exe" -genkeypair -keystore $ks -alias androiddebugkey -storepass android -keypass android -dname 'CN=Laicai, OU=Personal, O=Laicai, L=Beijing, S=Beijing, C=CN' -keyalg RSA -keysize 2048 -validity 10000
+  }
   $outApk = Join-Path $dist 'laicai-1.0.0.apk'
   & "$bt\apksigner.bat" sign --ks $ks --ks-pass pass:android --key-pass pass:android --ks-key-alias androiddebugkey --out $outApk "$build\aligned.apk"
   if ($LASTEXITCODE -ne 0) { throw 'apksigner failed' }

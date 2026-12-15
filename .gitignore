@@ -9,3 +9,4 @@ Thumbs.db
 qa/
 android/build/
 android/dist/*.idsig
+android/laicai.keystore
